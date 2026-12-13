@@ -584,7 +584,7 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 - [x] F0 příprava
 - [x] F1.0 Proficheck → **K1**
 - [x] F1.1 kostra → `tsc`, `lint`, `build`
-- [ ] F1.2 model, mock data, shared → `tsc`, testy
+- [x] F1.2 model, mock data, shared → `tsc`, testy
 - [ ] F1.3 tokeny a fonty → `tsc`, screenshot
 - [ ] F1.4 komponenty → `tsc`, screenshot
 - [ ] F1.5 ItemCard + IndexRow → `tsc`, screenshot → **K2**
@@ -627,6 +627,11 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 - Ilustrace pro OG výprodeje; OG webu podle hero
 - Favicon „g“ s obloukem (návrh v F1.4)
 - Text 404 stránky
+- F1.2: hodnoty `Sale.stav` zvoleny `koncept` / `publikovany` (CLAUDE.md je neuvádí), potvrdit
+- F1.2: `owner_id` je na Sale a Item, ne na ItemPhoto (CLAUDE.md „všude, kde ho schéma bude mít“), potvrdit
+- F1.2: návrh textů zprávy „Mám zájem“ (`zprava.*` v cs.json, tykání, bez vykřičníků), ke schválení s K3
+- F1.2: devítimístné telefonní číslo se bere jako české (předvolba 420); `nanoid` zatím nepřidán, ID výprodeje se generuje ve F2
+- F1.2: nedělitelná mezera v „350 Kč“ a jako oddělovač tisíců (typografická volba)
 
 ## Jak ušetřit tokeny (shrnutí)
 1. `Explore` jen jednou na Proficheck, výsledek v `STACK.md`; další kroky čtou jen ten soubor.

@@ -3,7 +3,17 @@
     "title": "Garaway",
     "description": "Dej věcem druhý život"
   },
-  "common": {},
+  "common": {
+    "zdarma": "Zdarma",
+    "mena": "Kč"
+  },
+  "zprava": {
+    "predmet": "Zájem o věci z výprodeje {vyprodej}",
+    "uvod": "Ahoj, mám zájem o tyto věci z výprodeje „{vyprodej}“:",
+    "radek": "{cislo}. {nazev}, {cena}",
+    "celkem": "Celkem: {celkem}",
+    "zaver": "Dej mi prosím vědět, jestli jsou ještě volné. Díky."
+  },
   "landing": {},
   "legal": {},
   "dashboard": {},
