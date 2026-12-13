@@ -41,10 +41,10 @@ Pořadí uvnitř fáze je **sériové**, kroky sahají na společné soubory. Pa
 ---
 
 ## FÁZE 0 – Příprava (já, bez agentů)
-- [ ] Založit složku repa Garaway, `git init`, větev `faze-1`
-- [ ] Do kořene `CLAUDE.md`, do `docs/` všechny čtyři dokumenty + tento plán, do `assets/` logo a `loader-reference.html`
-- [ ] Doplnit do tabulky „Kontext“ cestu k Proficheck a ověřit, že je čitelná ze session
-- [ ] Mít po ruce screenshot tool (Playwright nebo prohlížeč, podle Proficheck)
+- [x] Založit složku repa Garaway, `git init`, větev `faze-1`
+- [x] Do kořene `CLAUDE.md`, do `docs/` všechny čtyři dokumenty + tento plán, do `assets/` logo a `loader-reference.html`
+- [x] Doplnit do tabulky „Kontext“ cestu k Proficheck a ověřit, že je čitelná ze session
+- [x] Mít po ruce screenshot tool (Playwright nebo prohlížeč, podle Proficheck)
 
 ---
 
@@ -580,13 +580,16 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 ---
 
 ## Checklist spuštění
+
+Stav k 2026-12-13: větev `faze-1` pushnutá na `origin`, HEAD `6d78e9f`. Hotovo F1.1 (`1994dd3`), F1.2 (`89c190f`), F1.3 (`6d78e9f`). Dál F1.4.
+
 ### Fáze 1
 - [x] F0 příprava
 - [x] F1.0 Proficheck → **K1**
 - [x] F1.1 kostra → `tsc`, `lint`, `build`
 - [x] F1.2 model, mock data, shared → `tsc`, testy
 - [x] F1.3 tokeny a fonty → `tsc`, screenshot
-- [ ] F1.4 komponenty → `tsc`, screenshot
+- [x] F1.4 komponenty → `tsc`, screenshot
 - [ ] F1.5 ItemCard + IndexRow → `tsc`, screenshot → **K2**
 - [ ] F1.6 loader + hero
 - [ ] F1.7 landing → **K3** (texty)
@@ -612,7 +615,7 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 - [ ] **K8 – schválení fáze 2 a nasazení**
 
 ## Úkoly pro tebe (agent je nedělá)
-- [ ] Cesta k repu Proficheck a k repu Garaway do tabulky „Kontext“
+- [x] Cesta k repu Proficheck a k repu Garaway do tabulky „Kontext“
 - [ ] K1–K8 schválení
 - [ ] Supabase projekt (ostrý): vytvořit, vypnout veřejnou registraci, přidat svůj e-mail jako uživatele, nastavit URL pro magic link (lokál + preview + garaway.app)
 - [ ] Env proměnné na hostingu (anon klíč, URL; service_role jen serverově), oddělené lokál / ostré
@@ -626,6 +629,7 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 - Doba uchování fotek po expiraci výprodeje
 - Ilustrace pro OG výprodeje; OG webu podle hero
 - Favicon „g“ s obloukem (návrh v F1.4)
+- F1.4: favicon navržen (src/app/icon.svg, g + oblouk na betonu, zaoblený čtverec), ke schválení. Barvy tagů (Volné jade, Rezervováno karta s hairline, Prodáno ink, Sleva červená) a tvar cenovky (zaoblený levý roh, očko vlevo) jsou můj návrh, design-system.md je nespecifikuje. Přidány tokeny --radius-tag, --radius-pill, --text-*, --hairline-w.
 - Text 404 stránky
 - F1.2: hodnoty `Sale.stav` zvoleny `koncept` / `publikovany` (CLAUDE.md je neuvádí), potvrdit
 - F1.2: `owner_id` je na Sale a Item, ne na ItemPhoto (CLAUDE.md „všude, kde ho schéma bude mít“), potvrdit

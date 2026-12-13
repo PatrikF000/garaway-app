@@ -1,6 +1,20 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { t } from '@/lib/i18n'
+import { mockSaleDozen } from '@/mocks/sales'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Button,
+  CropMarks,
+  Headline,
+  Logo,
+  LogoMark,
+  PriceTag,
+  TILE_VARIANTS,
+  Tag,
+  Tile,
+} from '@/components/ui'
 
 export const metadata: Metadata = {
   title: 'dev / ui',
@@ -21,11 +35,24 @@ const darkText = new Set(['ink', 'jade', 'muted'])
 const spaces = [1, 2, 3, 4, 5, 6, 7, 8] as const
 
 const section = { marginBlock: 'var(--space-6)' } as const
+const row = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 'var(--space-3)',
+  alignItems: 'center',
+} as const
+const h2 = { fontSize: 'var(--text-h-m)', marginBottom: 'var(--space-4)' } as const
+const card = {
+  background: 'var(--color-card)',
+  padding: 'var(--space-4)',
+  borderRadius: 'var(--radius-md)',
+} as const
 const label = { fontSize: 14, color: 'var(--color-muted)', margin: 0 } as const
 
 export default function DevUiPage() {
   if (process.env.NODE_ENV === 'production') notFound()
 
+  const items = mockSaleDozen.items.slice(0, 5)
   const fonts = [
     { key: 'display' as const, family: 'var(--font-display)', weight: 800, display: true },
     { key: 'display700' as const, family: 'var(--font-display)', weight: 700, display: true },
@@ -37,6 +64,102 @@ export default function DevUiPage() {
   return (
     <main style={{ maxWidth: 'var(--grid-max)', margin: '0 auto', padding: 'var(--space-5)' }}>
       <h1 style={{ fontSize: 'clamp(40px, 9vw, 80px)' }}>{t('dev.titulek')}</h1>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.tlacitka')}</h2>
+        <div style={row}>
+          <Button arrow href="#">
+            {t('landing.cta')}
+          </Button>
+          <Button arrow slats={4} href="#">
+            {t('landing.cta')}
+          </Button>
+          <Button variant="secondary" arrow href="#">
+            {t('dev.tlacitkaSekundarni')}
+          </Button>
+          <Button variant="red">{t('item.mamZajem')}</Button>
+          <Button disabled>{t('dev.tlacitkaDisabled')}</Button>
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.tagy')}</h2>
+        <div style={row}>
+          <Tag kind="volne" />
+          <Tag kind="rezervovano" />
+          <Tag kind="prodano" />
+          <Tag kind="sleva" />
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.cenovky')}</h2>
+        <div style={row}>
+          {items.map((i) => (
+            <PriceTag key={i.id} cena={i.cena} zdarma={i.zdarma} />
+          ))}
+          <PriceTag cena={12500} zdarma={false} size="lg" />
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.nadpisy')}</h2>
+        <Headline as="h2" size="xl">
+          {t('landing.claim')}
+        </Headline>
+        <div style={{ ...card, marginTop: 'var(--space-4)' }}>
+          <Headline as="h3" size="l" tone="red">
+            {t('dev.nadpisNaKarte')}
+          </Headline>
+          <Headline as="h3" size="m" tone="red">
+            {t('dev.nadpisNaKarte')}
+          </Headline>
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.cropmarks')}</h2>
+        <div style={{ maxWidth: 240 }}>
+          <CropMarks>
+            <Tile variant={5} />
+          </CropMarks>
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.dlazdice')}</h2>
+        <p style={label}>{t('dev.dlazdiceVrstvy')}</p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(var(--grid-cols), 1fr)',
+            gap: 'var(--grid-gap)',
+            marginTop: 'var(--space-3)',
+          }}
+        >
+          {TILE_VARIANTS.map((v) => (
+            <Tile key={v} variant={v} />
+          ))}
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.ikony')}</h2>
+        <div style={{ ...row, fontSize: 'var(--text-h-m)' }}>
+          <ArrowUpRight size={32} />
+          <ArrowDownRight size={32} />
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.logo')}</h2>
+        <div style={{ ...row, gap: 'var(--space-5)' }}>
+          <Logo height={48} />
+          <LogoMark size={64} />
+          <LogoMark size={32} />
+          <LogoMark size={16} />
+        </div>
+      </section>
 
       <section style={section}>
         <h2 style={{ fontSize: 24, marginBottom: 'var(--space-4)' }}>{t('dev.barvy')}</h2>

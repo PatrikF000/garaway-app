@@ -1,0 +1,257 @@
+/* Komponenty F1.4. Jen tokeny z globals.css, žádné natvrdo psané barvy a rozměry. */
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  min-height: 48px;
+  border: var(--hairline-w) solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease);
+}
+.btn svg {
+  transition: transform var(--dur-base) var(--ease);
+}
+.btn:hover svg {
+  transform: translate(2px, -2px);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+/* Vrata: červené pruhy (počet dle prop slats) zakrývají tlačítko. Na hover odjedou nahoru jako vrata
+   v loaderu a odhalí ink. Text je ink na červené v klidu, on-ink na inku po odjetí. */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-ink);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    color var(--dur-base) var(--ease);
+}
+.btn-slats {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* zavření je dekorativní pohyb (ne odezva na klik), proto delší než 120–200 ms: pruhy zůstanou vidět */
+  --slat-close: 360ms;
+}
+.btn-slat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--i) * 100% / var(--n, 8));
+  height: calc(100% / var(--n, 8));
+  box-sizing: border-box;
+  background: var(--color-signal-red);
+  /* ink linka mezi pruhy je vidět jen při pohybu; v klidu je průhledná, takže text nic nepřeškrtává */
+  border-bottom: var(--hairline-w) solid transparent;
+  transform: translateY(0);
+  /* zavření: pruhy sjíždějí dolů postupně shora; linka zmizí až po dojetí */
+  /* easing jako zvedání vrat v loaderu: pruhy neuletí a nezpomalí na konci */
+  /* zavření: pruhy jedou stejnou vzdálenost (celou výšku), takže zůstávají pohromadě jako jedna vrata */
+  transition:
+    transform var(--slat-close) cubic-bezier(0.65, 0, 0.25, 1)
+      calc((var(--n, 8) - 1 - var(--i)) * var(--stagger, 25ms)),
+    border-color 0s linear
+      calc(var(--slat-close) + (var(--n, 8) - 1 - var(--i)) * var(--stagger, 25ms));
+}
+.btn-primary:hover .btn-slat,
+.btn-primary:focus-visible .btn-slat {
+  transform: translateY(calc(var(--n, 8) * -100%));
+  border-bottom-color: var(--color-ink);
+  /* otevření: horní pruh odjíždí první, jako v loaderu */
+  transition:
+    transform var(--dur-base) var(--ease) calc(var(--i) * var(--stagger, 25ms)),
+    border-color 0s;
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  color: var(--color-on-ink);
+  border-color: var(--color-ink);
+}
+/* Šipka: sekundární tlačítko a odkaz. Bez výplně, šipka vyjede diagonálně. */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+}
+.btn-secondary:hover {
+  background: transparent;
+}
+.btn-secondary:hover svg,
+.btn-secondary:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-slat,
+  .btn-secondary svg {
+    transition: none;
+  }
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.btn-red {
+  background: var(--color-signal-red);
+  color: var(--color-ink);
+}
+.btn-red:hover {
+  background: var(--color-card);
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border: var(--hairline-w) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--dur-base) var(--ease);
+}
+.tag-volne {
+  background: var(--color-jade);
+  border-color: var(--color-jade);
+  color: var(--color-on-ink);
+}
+.tag-rezervovano {
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+.tag-prodano {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+.tag-sleva {
+  background: var(--color-signal-red);
+  border-color: var(--color-signal-red);
+  color: var(--color-ink);
+}
+
+/* PriceTag */
+.price-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  background: var(--color-signal-red);
+  color: var(--color-ink);
+  border-radius: var(--radius-tag) var(--radius-sm) var(--radius-sm) var(--radius-tag);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.price-tag-lg {
+  font-size: var(--text-h-m);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+}
+.price-tag-eye {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  border: var(--hairline-w) solid var(--color-ink);
+  background: var(--price-tag-hole, var(--color-card));
+  flex: none;
+}
+
+/* Headline */
+.headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.headline-m {
+  font-size: var(--text-h-m);
+}
+.headline-l {
+  font-size: var(--text-h-l);
+}
+.headline-xl {
+  font-size: clamp(var(--text-h-l), 11vw, var(--text-h-xl));
+}
+.headline-red {
+  color: var(--color-signal-red); /* jen na kartě */
+}
+
+/* CropMarks */
+.crop {
+  position: relative;
+  padding: var(--space-3);
+  --crop-len: var(--space-4);
+}
+.crop-mark {
+  position: absolute;
+  width: var(--crop-len);
+  height: var(--crop-len);
+  border: 0 solid var(--color-ink);
+  pointer-events: none;
+}
+.crop-tl {
+  top: 0;
+  left: 0;
+  border-top-width: var(--hairline-w);
+  border-left-width: var(--hairline-w);
+}
+.crop-tr {
+  top: 0;
+  right: 0;
+  border-top-width: var(--hairline-w);
+  border-right-width: var(--hairline-w);
+}
+.crop-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: var(--hairline-w);
+  border-left-width: var(--hairline-w);
+}
+.crop-br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: var(--hairline-w);
+  border-right-width: var(--hairline-w);
+}
+
+/* Tile: každá vrstva má vlastní transform-box a transform-origin (nastavuje komponenta) */
+.tile {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.tile-layer {
+  transform-box: fill-box;
+}

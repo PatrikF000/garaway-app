@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './components.css';
 
 /*
  * Tokeny podle docs/design-system.md. Hodnoty se píšou jen tady, komponenty používají var(--…).
@@ -76,11 +77,22 @@
   /* Radiusy */
   --radius-sm: 3px;
   --radius-md: 6px;
+  --radius-tag: 14px; /* zaoblený roh cenovky */
+  --radius-pill: 999px;
 
   /* Mřížka: 2 / 3 / 4 sloupce od 0 / 720 / 1040 px */
   --grid-cols: 2;
   --grid-gap: var(--space-4);
   --grid-max: 1200px;
+
+  /* Typografie komponent */
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-h-m: 24px; /* nejmenší velikost, kde smí být nadpis červený */
+  --text-h-l: 40px;
+  --text-h-xl: 64px;
+  --hairline-w: 1px;
 
   /* Mikroanimace 120–200 ms */
   --dur-fast: 120ms;

@@ -14,11 +14,22 @@
     "celkem": "Celkem: {celkem}",
     "zaver": "Dej mi prosím vědět, jestli jsou ještě volné. Díky."
   },
-  "landing": {},
+  "landing": {
+    "claim": "Dej věcem druhý život",
+    "cta": "Vytvoř svůj výprodej"
+  },
   "legal": {},
   "dashboard": {},
   "sale": {},
-  "item": {},
+  "item": {
+    "mamZajem": "Mám zájem",
+    "stav": {
+      "volne": "Volné",
+      "rezervovano": "Rezervováno",
+      "prodano": "Prodáno",
+      "sleva": "Sleva"
+    }
+  },
   "dev": {
     "titulek": "Vzorník",
     "barvy": "Barvy",
@@ -31,6 +42,24 @@
     "sans400": "Funnel Sans 400",
     "sans600": "Funnel Sans 600",
     "sans700": "Funnel Sans 700",
-    "diakritika": "ĚŠČŘŽÝÁÍÉŮÚ ěščřžýáíéůú 350 Kč"
+    "diakritika": "ĚŠČŘŽÝÁÍÉŮÚ ěščřžýáíéůú 350 Kč",
+    "tlacitka": "Tlačítka",
+    "tlacitkaDisabled": "Neaktivní",
+    "tlacitkaSekundarni": "Vytvoř svůj výprodej",
+    "tlacitkaCervene": "Mám zájem",
+    "tagy": "Tagy",
+    "cenovky": "Cenovky",
+    "nadpisy": "Nadpisy",
+    "nadpisNaKarte": "Dej věcem druhý život",
+    "cropmarks": "Rohové značky",
+    "dlazdice": "Dlaždice",
+    "ikony": "Ikony",
+    "logo": "Logo a favicon",
+    "logoZnacka": "Monogram (favicon)",
+    "dlazdiceVrstvy": "Vrstvy se dají animovat samostatně",
+    "stavyDlazdice": "Dlaždice"
+  },
+  "a11y": {
+    "logo": "garaway"
   }
 }
