@@ -18,5 +18,19 @@
   "legal": {},
   "dashboard": {},
   "sale": {},
-  "item": {}
+  "item": {},
+  "dev": {
+    "titulek": "Vzorník",
+    "barvy": "Barvy",
+    "pisma": "Písma",
+    "mezery": "Mezery",
+    "radiusy": "Radiusy",
+    "mrizka": "Mřížka",
+    "display": "Funnel Display 800",
+    "display700": "Funnel Display 700",
+    "sans400": "Funnel Sans 400",
+    "sans600": "Funnel Sans 600",
+    "sans700": "Funnel Sans 700",
+    "diakritika": "ĚŠČŘŽÝÁÍÉŮÚ ěščřžýáíéůú 350 Kč"
+  }
 }

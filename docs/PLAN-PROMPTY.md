@@ -585,7 +585,7 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 - [x] F1.0 Proficheck → **K1**
 - [x] F1.1 kostra → `tsc`, `lint`, `build`
 - [x] F1.2 model, mock data, shared → `tsc`, testy
-- [ ] F1.3 tokeny a fonty → `tsc`, screenshot
+- [x] F1.3 tokeny a fonty → `tsc`, screenshot
 - [ ] F1.4 komponenty → `tsc`, screenshot
 - [ ] F1.5 ItemCard + IndexRow → `tsc`, screenshot → **K2**
 - [ ] F1.6 loader + hero
@@ -632,6 +632,7 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 - F1.2: návrh textů zprávy „Mám zájem“ (`zprava.*` v cs.json, tykání, bez vykřičníků), ke schválení s K3
 - F1.2: devítimístné telefonní číslo se bere jako české (předvolba 420); `nanoid` zatím nepřidán, ID výprodeje se generuje ve F2
 - F1.2: nedělitelná mezera v „350 Kč“ a jako oddělovač tisíců (typografická volba)
+- ~~F1.3: fonty chybí~~ vyřešeno: autor dodal statické TTF z Funnel (OFL), převedeny do woff2 (latin + latin-ext, pyftsubset) do `public/fonts/`, licence OFL přiložena. Pět řezů se načítá na `/dev/ui`. Ponechán @font-face způsob (ne `next/font/local`), změna jen při rozhodnutí.
 
 ## Jak ušetřit tokeny (shrnutí)
 1. `Explore` jen jednou na Proficheck, výsledek v `STACK.md`; další kroky čtou jen ten soubor.

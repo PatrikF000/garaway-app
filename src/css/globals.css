@@ -1,3 +1,156 @@
 @import 'tailwindcss';
 
-/* Tokeny (barvy, mezery, radiusy, fonty) přijdou v kroku F1.3 podle docs/design-system.md. */
+/*
+ * Tokeny podle docs/design-system.md. Hodnoty se píšou jen tady, komponenty používají var(--…).
+ * Bez stínů, přechodů a grainu.
+ */
+
+/* Fonty: lokálně, latin + latin-ext. Soubory v public/fonts (viz public/fonts/README, otevřená otázka F1.3). */
+@font-face {
+  font-family: 'Funnel Display';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/funnel-display-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Funnel Display';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/funnel-display-800.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/funnel-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/funnel-sans-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/funnel-sans-700.woff2') format('woff2');
+}
+
+:root {
+  /* Paleta „Světlý beton“ */
+  --color-concrete: #e0ded8;
+  --color-card: #efede8;
+  --color-photo-placeholder: #a5a39d;
+  --color-ink: #111111;
+  --color-on-ink: #f7f5f0;
+  --color-signal-red: #f53843;
+  --color-jade: #1f7a67;
+  --color-muted: #5c5a55;
+
+  /* Sémantické aliasy */
+  --bg: var(--color-concrete);
+  --fg: var(--color-ink);
+  --hairline: var(--color-ink);
+
+  /* Písma */
+  --font-display: 'Funnel Display', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Funnel Sans', ui-sans-serif, system-ui, sans-serif;
+  --tracking-display: -0.04em;
+
+  /* Mezery: 8 kroků 4–80 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 56px;
+  --space-8: 80px;
+
+  /* Radiusy */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  /* Mřížka: 2 / 3 / 4 sloupce od 0 / 720 / 1040 px */
+  --grid-cols: 2;
+  --grid-gap: var(--space-4);
+  --grid-max: 1200px;
+
+  /* Mikroanimace 120–200 ms */
+  --dur-fast: 120ms;
+  --dur-base: 160ms;
+  --dur-slow: 200ms;
+  --ease: ease-out;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --grid-cols: 3;
+  }
+}
+@media (min-width: 1040px) {
+  :root {
+    --grid-cols: 4;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
