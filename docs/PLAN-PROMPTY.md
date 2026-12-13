@@ -583,7 +583,7 @@ Na konci odškrtni „- [ ] F2.11“ v checklistu docs/PLAN-PROMPTY.md přes sed
 ### Fáze 1
 - [x] F0 příprava
 - [x] F1.0 Proficheck → **K1**
-- [ ] F1.1 kostra → `tsc`, `lint`, `build`
+- [x] F1.1 kostra → `tsc`, `lint`, `build`
 - [ ] F1.2 model, mock data, shared → `tsc`, testy
 - [ ] F1.3 tokeny a fonty → `tsc`, screenshot
 - [ ] F1.4 komponenty → `tsc`, screenshot

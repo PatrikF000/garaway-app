@@ -1,0 +1,50 @@
+{
+  "name": "garaway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Garaway: jeden odkaz na výprodej věcí",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint src",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
+  "dependencies": {
+    "next": "15.4.11",
+    "react": "19.1.9",
+    "react-dom": "19.1.9",
+    "sharp": "0.34.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "19.1.9",
+    "@types/react-dom": "19.1.7",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.4.11",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.8.3",
+    "vitest": "^5.1.2"
+  }
+}
