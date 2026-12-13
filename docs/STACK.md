@@ -25,13 +25,13 @@ Zdroj: repo Proficheck (`/Users/patrik/DevProjects_local/Artstay/proficheck-web`
 | Lokální DB | Supabase CLI (`supabase start/stop/status`, `supabase/config.toml`) |
 
 ### Skripty (stejná jména)
-`dev`, `devsafe`, `build`, `start`, `lint` (`eslint src`), `typecheck` (`tsc --noEmit`), `db:start`, `db:stop`, `db:status`. Skripty s `payload` ani `migrate:*` Payloadu neberu, migrace řeší Supabase CLI (viz níže).
+`dev`, `devsafe`, `build`, `start`, `lint` (`eslint src`), `typecheck` (`tsc --noEmit`), `db:start`, `db:stop`, `db:status`. Navíc `format`, `format:check`, `test` (viz „Rozhodnuto“). Skripty s `payload` ani `migrate:*` Payloadu neberu, migrace řeší Supabase CLI (viz níže).
 
 ### Konvence z Proficheck
 - Zdroje v `src/`, aliasy `@/…`. Složky: `components`, `lib`, `utilities`, `css`, `emails`, `hooks`, `providers`.
 - Komponenty PascalCase (`CookieConsentBanner.tsx`), utility camelCase (`getURL.ts`).
 - `.env` mimo git, `.env.example` v gitu s názvy proměnných bez hodnot.
-- Bez testů a CI (v Proficheck není `.github`, ani test skript). Garaway to zatím přebírá, ke změně se zeptat.
+- Proficheck nemá testy ani CI (`.github` ani test skript). Garaway přidává Vitest, CI zatím ne.
 
 ## Nepřebíráme (rozhodl `CLAUDE.md` Garaway)
 
@@ -42,7 +42,7 @@ Zdroj: repo Proficheck (`/Users/patrik/DevProjects_local/Artstay/proficheck-web`
 | Migrace přes Payload | **Supabase CLI** (`supabase/migrations`) | Žádné klikání v dashboardu. |
 | Typy `payload-types.ts` | **`supabase gen types`** do jednoho souboru | |
 | Média na S3 (`@payloadcms/storage-s3`) | **Supabase Storage**, cesta `userId/saleId/itemId/…` | |
-| Formik + yup | **zod** (`src/lib/shared`) | `CLAUDE.md` předepisuje zod schémata. Formulářová knihovna se rozhodne při prvním formuláři. |
+| Formik + yup | **`useActionState` + zod** (`src/lib/shared`) | `CLAUDE.md` předepisuje zod schémata, žádná formulářová knihovna navíc. |
 | Multijazyk `[lang]` + `src/lib/multilanguage` | Jen `src/lib/i18n/cs.json`, struktura připravená na `en` | Angličtinu teď nepsat. |
 | reCAPTCHA, GTM, GA4 | Bez analytiky a trackingu | MVP pro osobní použití. |
 | GSAP, framer-motion, Embla | **Nepřidávat předem**. Loader a hero podle `assets/loader-reference.html`, galerie karty zvlášť | „Nepřidávej knihovny navíc, pokud to není nutné.“ Přidat až s konkrétním důvodem. |
@@ -54,6 +54,7 @@ Zdroj: repo Proficheck (`/Users/patrik/DevProjects_local/Artstay/proficheck-web`
 |---|---|
 | Supabase klienti | `@supabase/supabase-js` + `@supabase/ssr`, soubory v `src/lib/supabase/` (server, browser). `service_role` jen na serveru. |
 | Validace | `zod` |
+| Testy | `vitest` (dev) |
 | ID výprodeje | `nanoid` (neuhodnutelný slug) |
 | Fonty | Lokálně (latin + latin-ext): Funnel Display 700/800, Funnel Sans 400/600/700. Proficheck má `src/utilities/localFont.ts`, podle něj. |
 | OG obrázky | `next/og` (`ImageResponse`) v `api/v1/og` (fáze 2) |
@@ -82,7 +83,7 @@ Teď platí jedno repo, jedna appka, bez Turborepa a workspaces (`CLAUDE.md`). P
 5. Next.js specifika (`next/og`, `next/image`, server actions, `src/lib/supabase`) zůstávají mimo shared.
 6. Sdílí se jen logika (typy, zod schémata, formátování CZK, sestavení zprávy do WhatsAppu a e-mailu). UI komponenty ne, React Native nezná Tailwind ani DOM.
 
-## Otevřené otázky
-1. Přebírat i ESLint/Prettier skripty `format`? (Proficheck má jen `lint`.)
-2. Přidat testy a CI? (Proficheck je nemá.)
-3. Formulářová knihovna: React `useActionState` + zod, nebo Formik jako Proficheck?
+## Rozhodnuto (K1, 13. 12. 2026)
+1. **Skript `format`** se přidává: `"format": "prettier --write ."` a `"format:check": "prettier --check ."`.
+2. **Testy:** Vitest (dev závislost) pro `src/lib/shared` (`formatCzk`, `buildInterestMessage`, zod schémata), skript `"test": "vitest run"`. **CI zatím ne**, vrátit se k tomu s GitHubem.
+3. **Formuláře:** `useActionState` (React 19) + `zod` schémata ze `src/lib/shared`. Formik ani yup se nepřebírají.
