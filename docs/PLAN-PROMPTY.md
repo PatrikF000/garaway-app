@@ -590,7 +590,7 @@ Stav k 2026-12-13: větev `faze-1` pushnutá na `origin`, HEAD `6d78e9f`. Hotovo
 - [x] F1.2 model, mock data, shared → `tsc`, testy
 - [x] F1.3 tokeny a fonty → `tsc`, screenshot
 - [x] F1.4 komponenty → `tsc`, screenshot
-- [ ] F1.5 ItemCard + IndexRow → `tsc`, screenshot → **K2**
+- [x] F1.5 ItemCard + IndexRow → `tsc`, screenshot → **K2**
 - [ ] F1.6 loader + hero
 - [ ] F1.7 landing → **K3** (texty)
 - [ ] F1.8 výprodej
@@ -631,6 +631,7 @@ Stav k 2026-12-13: větev `faze-1` pushnutá na `origin`, HEAD `6d78e9f`. Hotovo
 - Favicon „g“ s obloukem (návrh v F1.4)
 - F1.4: favicon navržen (src/app/icon.svg, g + oblouk na betonu, zaoblený čtverec), ke schválení. Barvy tagů (Volné jade, Rezervováno karta s hairline, Prodáno ink, Sleva červená) a tvar cenovky (zaoblený levý roh, očko vlevo) jsou můj návrh, design-system.md je nespecifikuje. Přidány tokeny --radius-tag, --radius-pill, --text-*, --hairline-w.
 - Text 404 stránky
+- F1.5: swipe řeší nativní scroll-snap (bez knihovny); šipky jen při `hover: hover` + `pointer: fine`; do 6 fotek tečky, víc počítadlo „3/12“ (můj návrh). Karta bez fotky = placeholder s dlaždicí + „Bez fotky“. Texty `item.vybrat/odebrat/cislo/bezFotky`, `galerie.*` jsou návrh, „košík“ ve voice-and-copy chybí (zatím „výběr“). Prodané: fotka, název a cena ztlumené (opacity 0,5), zaškrtnutí zakázané. Přidán `.claude/launch.json` (dev server pro preview), případně neverzovat.
 - F1.2: hodnoty `Sale.stav` zvoleny `koncept` / `publikovany` (CLAUDE.md je neuvádí), potvrdit
 - F1.2: `owner_id` je na Sale a Item, ne na ItemPhoto (CLAUDE.md „všude, kde ho schéma bude mít“), potvrdit
 - F1.2: návrh textů zprávy „Mám zájem“ (`zprava.*` v cs.json, tykání, bez vykřičníků), ke schválení s K3

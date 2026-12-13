@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { t } from '@/lib/i18n'
+import { DevItemCard } from './DevItemCard'
 import { mockSaleDozen } from '@/mocks/sales'
 import {
   ArrowDownRight,
@@ -8,6 +9,7 @@ import {
   Button,
   CropMarks,
   Headline,
+  IndexRow,
   Logo,
   LogoMark,
   PriceTag,
@@ -53,6 +55,7 @@ export default function DevUiPage() {
   if (process.env.NODE_ENV === 'production') notFound()
 
   const items = mockSaleDozen.items.slice(0, 5)
+  const cardItems = mockSaleDozen.items.slice(0, 8)
   const fonts = [
     { key: 'display' as const, family: 'var(--font-display)', weight: 800, display: true },
     { key: 'display700' as const, family: 'var(--font-display)', weight: 700, display: true },
@@ -114,6 +117,36 @@ export default function DevUiPage() {
           <Headline as="h3" size="m" tone="red">
             {t('dev.nadpisNaKarte')}
           </Headline>
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.karty')}</h2>
+        <p style={label}>{t('dev.kartyVyber')}</p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(var(--grid-cols), 1fr)',
+            gap: 'var(--grid-gap)',
+            marginTop: 'var(--space-3)',
+          }}
+        >
+          {cardItems.map((i) => (
+            <DevItemCard
+              key={i.id}
+              item={i}
+              photos={mockSaleDozen.photos.filter((p) => p.item_id === i.id)}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section style={section}>
+        <h2 style={h2}>{t('dev.radky')}</h2>
+        <div style={{ borderTop: '1px solid var(--hairline)' }}>
+          {mockSaleDozen.items.slice(0, 8).map((i) => (
+            <IndexRow key={i.id} item={i} />
+          ))}
         </div>
       </section>
 

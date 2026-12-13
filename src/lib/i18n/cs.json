@@ -28,7 +28,11 @@
       "rezervovano": "Rezervováno",
       "prodano": "Prodáno",
       "sleva": "Sleva"
-    }
+    },
+    "cislo": "č. {cislo}",
+    "vybrat": "Přidat do výběru",
+    "odebrat": "Odebrat z výběru",
+    "bezFotky": "Bez fotky"
   },
   "dev": {
     "titulek": "Vzorník",
@@ -57,9 +61,19 @@
     "logo": "Logo a favicon",
     "logoZnacka": "Monogram (favicon)",
     "dlazdiceVrstvy": "Vrstvy se dají animovat samostatně",
-    "stavyDlazdice": "Dlaždice"
+    "stavyDlazdice": "Dlaždice",
+    "karty": "Karty položek",
+    "radky": "Rejstřík",
+    "kartyVyber": "Výběr je jen prop, klikni na zaškrtnutí"
   },
   "a11y": {
     "logo": "garaway"
+  },
+  "galerie": {
+    "predchozi": "Předchozí fotka",
+    "dalsi": "Další fotka",
+    "pozice": "Fotka {n} z {max}",
+    "fotky": "Fotky položky",
+    "chyba": "Fotku se nepodařilo načíst"
   }
 }
