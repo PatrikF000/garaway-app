@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './components.css';
+@import './intro.css';
 
 /*
  * Tokeny podle docs/design-system.md. Hodnoty se píšou jen tady, komponenty používají var(--…).
@@ -92,6 +93,8 @@
   --text-h-m: 24px; /* nejmenší velikost, kde smí být nadpis červený */
   --text-h-l: 40px;
   --text-h-xl: 64px;
+  --text-hero: clamp(44px, 8vw, 112px); /* hero na landingu */
+  --text-sub: 18px; /* podtitul hera */
   --hairline-w: 1px;
 
   /* Mikroanimace 120–200 ms */

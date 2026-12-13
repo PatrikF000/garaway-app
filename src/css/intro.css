@@ -1,0 +1,107 @@
+/* Landing: page loader a hero (F1.6). Časy jsou v src/components/landing/intro-timing.ts (tabulka T).
+   Tady jen tvar, vrstvy a výchozí stavy před přehráním. Při prefers-reduced-motion se loader přeskočí v JS. */
+
+.landing {
+  --gutter: clamp(20px, 5vw, 64px); /* okraj stránky; mezi 20 a 64 px */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--gutter) var(--space-7);
+}
+.landing-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(var(--space-5), 5vw, 72px);
+  align-items: center;
+  padding-top: var(--space-6);
+}
+.hero-copy {
+  min-width: 0;
+}
+.hero-title {
+  font-size: var(--text-hero);
+  line-height: 0.92;
+  overflow-wrap: break-word;
+}
+.hero-sub {
+  margin: var(--space-5) 0 var(--space-6);
+  max-width: 34ch;
+  font-size: var(--text-sub);
+  color: var(--color-muted);
+}
+.hero-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hero-tile {
+  display: block;
+  min-width: 0;
+}
+@media (max-width: 719px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Před přehráním se obsah hera neukazuje (naskočí přes WAAPI). */
+[data-intro='pending'] [data-rise] {
+  opacity: 0;
+}
+
+/* Overlay loaderu: beton, logo, pak červená plocha a proužky. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+}
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-concrete);
+}
+.intro-mark {
+  position: relative;
+  width: min(72vw, 560px);
+  height: auto;
+}
+.intro-letter {
+  transform: translateY(1300px);
+}
+.intro-arch {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+}
+.intro-cover {
+  position: fixed;
+  z-index: 35;
+  background: var(--color-signal-red);
+  will-change: transform;
+}
+.intro-cover[hidden],
+.intro-bg[hidden],
+.intro-slats[hidden] {
+  display: none;
+}
+.intro-slats {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-rows: repeat(var(--n), 1fr);
+}
+.intro-slat {
+  background: var(--color-signal-red);
+  border-bottom: calc(var(--hairline-w) * 2) solid var(--color-signal-red);
+}
+.intro-slats.lines .intro-slat {
+  border-bottom-color: var(--color-ink);
+}

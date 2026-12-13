@@ -591,7 +591,7 @@ Stav k 2026-12-13: větev `faze-1` pushnutá na `origin`, HEAD `6d78e9f`. Hotovo
 - [x] F1.3 tokeny a fonty → `tsc`, screenshot
 - [x] F1.4 komponenty → `tsc`, screenshot
 - [x] F1.5 ItemCard + IndexRow → `tsc`, screenshot → **K2**
-- [ ] F1.6 loader + hero
+- [x] F1.6 loader + hero
 - [ ] F1.7 landing → **K3** (texty)
 - [ ] F1.8 výprodej
 - [ ] F1.9 detail (∥ F1.11 okrajové stavy)
