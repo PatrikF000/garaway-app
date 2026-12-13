@@ -105,3 +105,11 @@
 .intro-slats.lines .intro-slat {
   border-bottom-color: var(--color-ink);
 }
+
+/* Hero CTA: plná ink plocha bez červených proužků (jako v referenci). */
+.hero-cta.btn-primary {
+  color: var(--color-on-ink);
+}
+.hero-cta .btn-slats {
+  display: none;
+}

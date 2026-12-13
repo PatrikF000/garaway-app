@@ -18,7 +18,7 @@ export function Hero() {
             {t('landing.podtitul')}
           </p>
           <div data-rise="3">
-            <Button href="/garaz" arrow>
+            <Button href="/garaz" arrow className="hero-cta">
               {t('landing.cta')}
             </Button>
           </div>
