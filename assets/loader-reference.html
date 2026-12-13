@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garaway – ukázka page loaderu</title>
+<meta name="claude:search" content="Ukázka úvodní animace (page loaderu) pro web Garaway: z písmen loga se složí název, červený oblouk naroste, rozšíří se přes celou obrazovku a rozpadne se na proužky jako zvedající se garážová vrata, pod nimi se objeví hero sekce. Světlé betonové pozadí, geometrické tvary, tlačítko pro opakování.">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700;800&family=Funnel+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--concrete:#E0DED8;--card:#EFEDE8;--ink:#111;--on-ink:#F7F5F0;--red:#F53843;--muted:#5C5A55}
+*{box-sizing:border-box;margin:0}
+body{background:var(--concrete);color:var(--ink);font-family:'Funnel Sans',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 -900 5416 1240"><path d="M359 252Q220 252 133.5 196.5Q47 141 31 42H225Q248 108 352 108Q425 108 463.5 75.0Q502 42 502 -19V-94H497Q469 -47 423.5 -23.5Q378 0 313 0Q229 0 166.5 -37.5Q104 -75 69.5 -144.0Q35 -213 35 -306Q35 -446 112.5 -529.0Q190 -612 327 -612Q403 -612 457.5 -582.5Q512 -553 544 -500H586V-600H770V-420H680V-19Q680 111 597.0 181.5Q514 252 359 252ZM359 -160Q424 -160 460.0 -195.0Q496 -230 496 -292V-322Q496 -383 459.5 -417.5Q423 -452 359 -452Q292 -452 255.5 -413.5Q219 -375 219 -305Q219 -235 255.5 -197.5Q292 -160 359 -160Z" fill="#111"/><path d="M1003.0 11Q895.0 11 834.5 -40.5Q774.0 -92 774.0 -178Q774.0 -267 837.5 -315.5Q901.0 -364 1019.0 -364H1180.0V-386Q1180.0 -468 1076.0 -468Q984.0 -468 964.0 -406H782.0Q803.0 -508 877.0 -560.0Q951.0 -612 1075.0 -612Q1212.0 -612 1284.0 -551.5Q1356.0 -491 1356.0 -375V-180H1442.0V0H1258.0V-100H1216.0Q1185.0 -46 1134.0 -17.5Q1083.0 11 1003.0 11ZM1031.0 -127Q1075.0 -127 1108.5 -142.0Q1142.0 -157 1161.0 -183.0Q1180.0 -209 1180.0 -241V-244H1027.0Q950.0 -244 950.0 -187Q950.0 -158 971.5 -142.5Q993.0 -127 1031.0 -127Z" fill="#111"/><path d="M1532.0 0V-420H1442.0V-600H1626.0V-480H1668.0Q1691.0 -545 1743.0 -576.5Q1795.0 -608 1859.0 -608H1910.0V-448H1851.0Q1777.0 -448 1744.5 -407.0Q1712.0 -366 1712.0 -300V0Z" fill="#111"/><path d="M2147.0 11Q2039.0 11 1978.5 -40.5Q1918.0 -92 1918.0 -178Q1918.0 -267 1981.5 -315.5Q2045.0 -364 2163.0 -364H2324.0V-386Q2324.0 -468 2220.0 -468Q2128.0 -468 2108.0 -406H1926.0Q1947.0 -508 2021.0 -560.0Q2095.0 -612 2219.0 -612Q2356.0 -612 2428.0 -551.5Q2500.0 -491 2500.0 -375V-180H2586.0V0H2402.0V-100H2360.0Q2329.0 -46 2278.0 -17.5Q2227.0 11 2147.0 11ZM2175.0 -127Q2219.0 -127 2252.5 -142.0Q2286.0 -157 2305.0 -183.0Q2324.0 -209 2324.0 -241V-244H2171.0Q2094.0 -244 2094.0 -187Q2094.0 -158 2115.5 -142.5Q2137.0 -127 2175.0 -127Z" fill="#111"/><path d="M2772.0 0 2576.0 -600H2764.0L2877.0 -232H2882.0L3014.0 -600H3184.0L3315.0 -232H3320.0L3434.0 -600H3620.0L3425.0 0H3231.0L3100.0 -352H3096.0L2966.0 0Z" fill="#111"/><path d="M3851.0 11Q3743.0 11 3682.5 -40.5Q3622.0 -92 3622.0 -178Q3622.0 -267 3685.5 -315.5Q3749.0 -364 3867.0 -364H4028.0V-386Q4028.0 -468 3924.0 -468Q3832.0 -468 3812.0 -406H3630.0Q3651.0 -508 3725.0 -560.0Q3799.0 -612 3923.0 -612Q4060.0 -612 4132.0 -551.5Q4204.0 -491 4204.0 -375V-180H4290.0V0H4106.0V-100H4064.0Q4033.0 -46 3982.0 -17.5Q3931.0 11 3851.0 11ZM3879.0 -127Q3923.0 -127 3956.5 -142.0Q3990.0 -157 4009.0 -183.0Q4028.0 -209 4028.0 -241V-244H3875.0Q3798.0 -244 3798.0 -187Q3798.0 -158 3819.5 -142.5Q3841.0 -127 3879.0 -127Z" fill="#111"/><path d="M4354.0 240V92H4482.0L4523.0 -7L4268.0 -600H4463.0L4619.0 -217H4623.0L4776.0 -600H4966.0L4708.0 0L4663.0 107Q4636.0 171 4598.5 205.5Q4561.0 240 4488.0 240Z" fill="#111"/><path d="M5032 0 V-168 A192 192 0 0 1 5416 -168 V0 Z" fill="#F53843"/></symbol></svg>
+<style>
+.page{min-height:100vh;padding:24px clamp(20px,5vw,64px) 48px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.top svg{height:30px;width:auto;aspect-ratio:5416/1240}
+.hero{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center;padding-top:32px}
+h1{font-family:'Funnel Display',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.92;font-size:clamp(44px,8vw,112px)}
+.sub{margin:24px 0 32px;font-size:18px;max-width:34ch;color:var(--muted)}
+.btn{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--on-ink);font-weight:600;font-size:16px;padding:16px 24px;border-radius:3px;text-decoration:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tile{aspect-ratio:1;display:block;width:100%}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.done .rise{opacity:1;transform:none}
+.arch{transform:translateY(150px);transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s}
+.done .arch{transform:none}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+#loader{position:fixed;inset:0;background:var(--concrete);display:grid;place-items:center;z-index:30}
+#loader svg{width:min(72vw,560px);height:auto;overflow:visible}
+.l{transform:translateY(1300px)}
+.go .l{transform:none;transition:transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms)}
+.ar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.go .ar{transform:none;transition:transform .6s cubic-bezier(.3,1.3,.5,1) .85s}
+#loader svg{transition:transform .95s cubic-bezier(.65,0,.25,1) .25s}
+#loader.mono svg{transform:scale(1.35)}
+#loader.mono .l:not(.g){transform:translateY(1300px);transition:transform .6s cubic-bezier(.6,0,.8,.3);transition-delay:calc((6 - var(--i))*55ms)}
+#loader.mono .l.g{transform:translateX(var(--gx));transition:transform .95s cubic-bezier(.65,0,.25,1) .25s}
+#loader.mono .ar{transform:translateX(var(--ax));transition:transform .95s cubic-bezier(.65,0,.25,1) .25s}
+#slats{position:fixed;inset:0;z-index:40;display:none;grid-template-rows:repeat(8,1fr)}
+#slats i{background:var(--red);border-bottom:2px solid var(--red);will-change:transform;transition:border-color .35s ease}
+#slats.lines i{border-bottom-color:var(--ink)}
+#cover{position:fixed;background:var(--red);z-index:35;will-change:transform}
+#replay{position:fixed;right:16px;bottom:16px;z-index:50;font:600 13px 'Funnel Sans',sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--ink);padding:10px 14px;border-radius:3px;cursor:pointer}
+</style>
+<div class="page" id="page">
+<div class="top"><svg role="img" aria-label="garaway"><use href="#wm"/></svg><span>Ukázka, nejde o hotovou stránku</span></div>
+<section class="hero">
+<div><h1 class="rise">Dej věcem druhý život</h1><p class="sub rise" style="--d:2">Nahraj věci, sdílej jeden odkaz, prodej.</p><a class="btn rise" style="--d:3" href="#">Začni svůj garage sale <span aria-hidden="true">↗</span></a></div>
+<div class="tiles" aria-hidden="true">
+<svg class="tile rise" style="--d:2" viewBox="0 0 150 150"><rect width="150" height="150" fill="#111"/><g class="arch"><path d="M25 150V75A50 50 0 0 1 125 75V150Z" fill="#F53843"/><path d="M45 150V75A30 30 0 0 1 105 75V150" fill="none" stroke="#111" stroke-width="1.3"/></g></svg>
+<svg class="tile rise" style="--d:3" viewBox="0 0 150 150"><rect width="150" height="150" fill="#EFEDE8"/><path d="M0 0H150A150 150 0 0 1 0 150Z" fill="#111"/></svg>
+<svg class="tile rise" style="--d:4" viewBox="0 0 150 150"><rect width="150" height="150" fill="#EFEDE8"/><rect x="25" y="25" width="100" height="40" rx="20" fill="none" stroke="#111" stroke-width="1.3"/><rect x="25" y="85" width="70" height="40" rx="20" fill="#111"/><circle cx="105" cy="105" r="20" fill="#F53843"/></svg>
+<svg class="tile rise" style="--d:5" viewBox="0 0 150 150"><rect width="150" height="150" fill="#111"/><path d="M150 150H0A150 150 0 0 1 150 0Z" fill="#E0DED8"/><path d="M150 150H50A100 100 0 0 1 150 50Z" fill="#111"/><path d="M150 150H100A50 50 0 0 1 150 100Z" fill="#F53843"/></svg>
+</div></section></div>
+<div id="loader" aria-hidden="true" style="--gx:2091px;--ax:-2091px"><svg viewBox="0 -900 5416 1240" role="img" aria-label="garaway"><defs><clipPath id="clip"><rect x="0" y="-900" width="5416" height="1240"/></clipPath></defs><g clip-path="url(#clip)"><g fill="#111"><g class="l g" style="--i:0"><path d="M359 252Q220 252 133.5 196.5Q47 141 31 42H225Q248 108 352 108Q425 108 463.5 75.0Q502 42 502 -19V-94H497Q469 -47 423.5 -23.5Q378 0 313 0Q229 0 166.5 -37.5Q104 -75 69.5 -144.0Q35 -213 35 -306Q35 -446 112.5 -529.0Q190 -612 327 -612Q403 -612 457.5 -582.5Q512 -553 544 -500H586V-600H770V-420H680V-19Q680 111 597.0 181.5Q514 252 359 252ZM359 -160Q424 -160 460.0 -195.0Q496 -230 496 -292V-322Q496 -383 459.5 -417.5Q423 -452 359 -452Q292 -452 255.5 -413.5Q219 -375 219 -305Q219 -235 255.5 -197.5Q292 -160 359 -160Z"/></g><g class="l" style="--i:1"><path d="M1003.0 11Q895.0 11 834.5 -40.5Q774.0 -92 774.0 -178Q774.0 -267 837.5 -315.5Q901.0 -364 1019.0 -364H1180.0V-386Q1180.0 -468 1076.0 -468Q984.0 -468 964.0 -406H782.0Q803.0 -508 877.0 -560.0Q951.0 -612 1075.0 -612Q1212.0 -612 1284.0 -551.5Q1356.0 -491 1356.0 -375V-180H1442.0V0H1258.0V-100H1216.0Q1185.0 -46 1134.0 -17.5Q1083.0 11 1003.0 11ZM1031.0 -127Q1075.0 -127 1108.5 -142.0Q1142.0 -157 1161.0 -183.0Q1180.0 -209 1180.0 -241V-244H1027.0Q950.0 -244 950.0 -187Q950.0 -158 971.5 -142.5Q993.0 -127 1031.0 -127Z"/></g><g class="l" style="--i:2"><path d="M1532.0 0V-420H1442.0V-600H1626.0V-480H1668.0Q1691.0 -545 1743.0 -576.5Q1795.0 -608 1859.0 -608H1910.0V-448H1851.0Q1777.0 -448 1744.5 -407.0Q1712.0 -366 1712.0 -300V0Z"/></g><g class="l" style="--i:3"><path d="M2147.0 11Q2039.0 11 1978.5 -40.5Q1918.0 -92 1918.0 -178Q1918.0 -267 1981.5 -315.5Q2045.0 -364 2163.0 -364H2324.0V-386Q2324.0 -468 2220.0 -468Q2128.0 -468 2108.0 -406H1926.0Q1947.0 -508 2021.0 -560.0Q2095.0 -612 2219.0 -612Q2356.0 -612 2428.0 -551.5Q2500.0 -491 2500.0 -375V-180H2586.0V0H2402.0V-100H2360.0Q2329.0 -46 2278.0 -17.5Q2227.0 11 2147.0 11ZM2175.0 -127Q2219.0 -127 2252.5 -142.0Q2286.0 -157 2305.0 -183.0Q2324.0 -209 2324.0 -241V-244H2171.0Q2094.0 -244 2094.0 -187Q2094.0 -158 2115.5 -142.5Q2137.0 -127 2175.0 -127Z"/></g><g class="l" style="--i:4"><path d="M2772.0 0 2576.0 -600H2764.0L2877.0 -232H2882.0L3014.0 -600H3184.0L3315.0 -232H3320.0L3434.0 -600H3620.0L3425.0 0H3231.0L3100.0 -352H3096.0L2966.0 0Z"/></g><g class="l" style="--i:5"><path d="M3851.0 11Q3743.0 11 3682.5 -40.5Q3622.0 -92 3622.0 -178Q3622.0 -267 3685.5 -315.5Q3749.0 -364 3867.0 -364H4028.0V-386Q4028.0 -468 3924.0 -468Q3832.0 -468 3812.0 -406H3630.0Q3651.0 -508 3725.0 -560.0Q3799.0 -612 3923.0 -612Q4060.0 -612 4132.0 -551.5Q4204.0 -491 4204.0 -375V-180H4290.0V0H4106.0V-100H4064.0Q4033.0 -46 3982.0 -17.5Q3931.0 11 3851.0 11ZM3879.0 -127Q3923.0 -127 3956.5 -142.0Q3990.0 -157 4009.0 -183.0Q4028.0 -209 4028.0 -241V-244H3875.0Q3798.0 -244 3798.0 -187Q3798.0 -158 3819.5 -142.5Q3841.0 -127 3879.0 -127Z"/></g><g class="l" style="--i:6"><path d="M4354.0 240V92H4482.0L4523.0 -7L4268.0 -600H4463.0L4619.0 -217H4623.0L4776.0 -600H4966.0L4708.0 0L4663.0 107Q4636.0 171 4598.5 205.5Q4561.0 240 4488.0 240Z"/></g></g><path id="ar" class="ar" fill="#F53843" d="M5032 0 V-168 A192 192 0 0 1 5416 -168 V0 Z"/></g></svg></div>
+<div id="slats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="replay" type="button">↻ Spustit znovu</button>
+<script>
+(function(){
+var T={hold:500,build:2000,mono:1250,cover:300,coverDur:1000,lines:350,lift:1150,stagger:70,content:700};
+var body=document.body,loader=document.getElementById('loader'),slats=document.getElementById('slats'),arch=document.getElementById('ar'),btn=document.getElementById('replay'),timers=[],cover=null;
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function reset(){timers.forEach(clearTimeout);timers=[];if(cover){cover.remove();cover=null}
+slats.style.display='none';slats.classList.remove('lines');[].forEach.call(slats.children,function(c){c.getAnimations().forEach(function(a){a.cancel()})});
+body.classList.remove('done');loader.classList.remove('go','mono');loader.style.display='grid';arch.style.visibility='visible';void loader.offsetWidth}
+function finish(){loader.style.display='none';slats.style.display='none';body.classList.add('done')}
+function play(){reset();
+if(reduced){finish();return}
+var t=T.hold;
+later(function(){loader.classList.add('go')},t);
+t+=T.build;
+later(function(){loader.classList.add('mono')},t);
+t+=T.mono+T.cover;
+later(function(){
+var b=arch.getBoundingClientRect();
+cover=document.createElement('div');cover.id='cover';
+cover.style.cssText='left:'+b.left+'px;top:'+b.top+'px;width:'+b.width+'px;height:'+b.height+'px;border-radius:'+(b.width/2)+'px '+(b.width/2)+'px 0 0';
+document.body.appendChild(cover);arch.style.visibility='hidden';
+var s=Math.hypot(innerWidth,innerHeight)*2.2/b.width;
+var a=cover.animate([{transform:'scale(1)'},{transform:'scale('+s+')'}],{duration:T.coverDur,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
+a.onfinish=function(){
+slats.style.display='grid';loader.style.display='none';cover.remove();cover=null;
+requestAnimationFrame(function(){slats.classList.add('lines')});
+later(function(){
+var last;[].forEach.call(slats.children,function(c,i){last=c.animate([{transform:'translateY(0)'},{transform:'translateY(-'+((i+1)*c.offsetHeight+4)+'px)'}],{duration:T.lift,delay:i*T.stagger,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'})});
+later(function(){body.classList.add('done')},T.content);
+last.onfinish=function(){slats.style.display='none'};
+},T.lines);
+};
+},t);
+}
+btn.addEventListener('click',play);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(play)}else{play()}
+})();
+</script>
+</body>
+</html>
